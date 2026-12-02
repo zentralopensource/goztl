@@ -120,10 +120,12 @@ type Client struct {
 	// Turbo
 	TurboConfigurations TurboConfigurationsService
 	TurboEnrollments    TurboEnrollmentsService
+	TurboFileExports    TurboFileExportsService
 	TurboMSCPChecks     TurboMSCPChecksService
 	TurboOneTimeJobs    TurboOneTimeJobsService
 	TurboRecurringJobs  TurboRecurringJobsService
 	TurboScripts        TurboScriptsService
+	TurboSysdiagnoses   TurboSysdiagnosesService
 
 	// Zentral API token
 	token string
@@ -354,10 +356,12 @@ func NewClient(httpClient *http.Client, bu string, token string, opts ...ClientO
 	// Turbo
 	c.TurboConfigurations = &TurboConfigurationsServiceOp{client: c}
 	c.TurboEnrollments = &TurboEnrollmentsServiceOp{client: c}
+	c.TurboFileExports = &TurboFileExportsServiceOp{client: c}
 	c.TurboMSCPChecks = &TurboMSCPChecksServiceOp{client: c}
 	c.TurboOneTimeJobs = &TurboOneTimeJobsServiceOp{client: c}
 	c.TurboRecurringJobs = &TurboRecurringJobsServiceOp{client: c}
 	c.TurboScripts = &TurboScriptsServiceOp{client: c}
+	c.TurboSysdiagnoses = &TurboSysdiagnosesServiceOp{client: c}
 
 	c.headers = make(map[string]string)
 
