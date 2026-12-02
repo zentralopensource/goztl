@@ -49,7 +49,7 @@ type TurboFileExportRequest struct {
 	Name        string   `json:"name"`
 	Description string   `json:"description"`
 	Patterns    []string `json:"patterns"`
-	MaxSize     *int     `json:"max_size,omitempty"`
+	MaxSize     int      `json:"max_size"`
 }
 
 type listTFEOptions struct {

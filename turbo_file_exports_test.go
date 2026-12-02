@@ -63,8 +63,8 @@ var tfeCreateJSONResponse = `
 var tfeUpdateJSONResponse = `
 {
     "id": "a1b2c3d4-0000-1111-2222-333344445555",
-    "name": "Support files",
-    "description": "a description",
+    "name": "Support files v2",
+    "description": "an updated description",
     "patterns": ["/var/log/install.log*", "/Library/Logs/Munki/*.log"],
     "max_size": 1048576,
     "version": 2,
@@ -181,7 +181,7 @@ func TestTurboFileExportsService_Create(t *testing.T) {
 		Name:        "Support files",
 		Description: "a description",
 		Patterns:    []string{"/var/log/install.log*"},
-		MaxSize:     Int(104857600),
+		MaxSize:     104857600,
 	}
 
 	mux.HandleFunc("/turbo/file_exports/", func(w http.ResponseWriter, r *http.Request) {
@@ -225,10 +225,10 @@ func TestTurboFileExportsService_Update(t *testing.T) {
 	defer teardown()
 
 	updateRequest := &TurboFileExportRequest{
-		Name:        "Support files",
-		Description: "a description",
+		Name:        "Support files v2",
+		Description: "an updated description",
 		Patterns:    []string{"/var/log/install.log*", "/Library/Logs/Munki/*.log"},
-		MaxSize:     Int(1048576),
+		MaxSize:     1048576,
 	}
 
 	mux.HandleFunc("/turbo/file_exports/a1b2c3d4-0000-1111-2222-333344445555/", func(w http.ResponseWriter, r *http.Request) {
@@ -252,8 +252,8 @@ func TestTurboFileExportsService_Update(t *testing.T) {
 
 	want := &TurboFileExport{
 		ID:          "a1b2c3d4-0000-1111-2222-333344445555",
-		Name:        "Support files",
-		Description: "a description",
+		Name:        "Support files v2",
+		Description: "an updated description",
 		Patterns:    []string{"/var/log/install.log*", "/Library/Logs/Munki/*.log"},
 		MaxSize:     1048576,
 		Version:     2,
@@ -263,6 +263,35 @@ func TestTurboFileExportsService_Update(t *testing.T) {
 	}
 	if !cmp.Equal(got, want) {
 		t.Errorf("TurboFileExports.Update returned %+v, want %+v", got, want)
+	}
+}
+
+func TestTurboFileExportsService_Update_AlwaysSendsMaxSize(t *testing.T) {
+	client, mux, teardown := setup()
+	defer teardown()
+
+	updateRequest := &TurboFileExportRequest{
+		Name:        "Support files v2",
+		Description: "an updated description",
+		Patterns:    []string{"/var/log/install.log*"},
+	}
+
+	mux.HandleFunc("/turbo/file_exports/a1b2c3d4-0000-1111-2222-333344445555/", func(w http.ResponseWriter, r *http.Request) {
+		v := map[string]any{}
+		err := json.NewDecoder(r.Body).Decode(&v)
+		if err != nil {
+			t.Fatal(err)
+		}
+		testMethod(t, r, "PUT")
+		assert.Contains(t, v, "max_size")
+		assert.Equal(t, float64(0), v["max_size"])
+		fmt.Fprint(w, tfeUpdateJSONResponse)
+	})
+
+	ctx := context.Background()
+	_, _, err := client.TurboFileExports.Update(ctx, "a1b2c3d4-0000-1111-2222-333344445555", updateRequest)
+	if err != nil {
+		t.Errorf("TurboFileExports.Update returned error: %v", err)
 	}
 }
 

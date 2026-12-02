@@ -19,7 +19,7 @@ var tsdListJSONResponse = `
     "results": [
     {
         "id": "a1b2c3d4-0000-1111-2222-333344445555",
-        "name": "Support files",
+        "name": "Default sysdiagnose",
         "description": "a description",
         "version": 1,
         "job_id": "b0000000-1111-2222-3333-444455556666",
@@ -33,7 +33,7 @@ var tsdListJSONResponse = `
 var tsdGetJSONResponse = `
 {
     "id": "a1b2c3d4-0000-1111-2222-333344445555",
-    "name": "Support files",
+    "name": "Default sysdiagnose",
     "description": "a description",
     "version": 1,
     "job_id": "b0000000-1111-2222-3333-444455556666",
@@ -45,7 +45,7 @@ var tsdGetJSONResponse = `
 var tsdCreateJSONResponse = `
 {
     "id": "a1b2c3d4-0000-1111-2222-333344445555",
-    "name": "Support files",
+    "name": "Default sysdiagnose",
     "description": "a description",
     "version": 1,
     "job_id": "b0000000-1111-2222-3333-444455556666",
@@ -57,8 +57,8 @@ var tsdCreateJSONResponse = `
 var tsdUpdateJSONResponse = `
 {
     "id": "a1b2c3d4-0000-1111-2222-333344445555",
-    "name": "Support files",
-    "description": "a description",
+    "name": "Default sysdiagnose v2",
+    "description": "an updated description",
     "version": 1,
     "job_id": "b0000000-1111-2222-3333-444455556666",
     "created_at": "2022-07-22T01:02:03.444444",
@@ -85,7 +85,7 @@ func TestTurboSysdiagnosesService_List(t *testing.T) {
 	want := []TurboSysdiagnose{
 		{
 			ID:          "a1b2c3d4-0000-1111-2222-333344445555",
-			Name:        "Support files",
+			Name:        "Default sysdiagnose",
 			Description: "a description",
 			Version:     1,
 			JobID:       "b0000000-1111-2222-3333-444455556666",
@@ -116,7 +116,7 @@ func TestTurboSysdiagnosesService_GetByID(t *testing.T) {
 
 	want := &TurboSysdiagnose{
 		ID:          "a1b2c3d4-0000-1111-2222-333344445555",
-		Name:        "Support files",
+		Name:        "Default sysdiagnose",
 		Description: "a description",
 		Version:     1,
 		JobID:       "b0000000-1111-2222-3333-444455556666",
@@ -135,19 +135,19 @@ func TestTurboSysdiagnosesService_GetByName(t *testing.T) {
 	mux.HandleFunc("/turbo/sysdiagnoses/", func(w http.ResponseWriter, r *http.Request) {
 		testMethod(t, r, "GET")
 		testHeader(t, r, "Accept", "application/json")
-		testQueryArg(t, r, "name", "Support files")
+		testQueryArg(t, r, "name", "Default sysdiagnose")
 		fmt.Fprint(w, tsdListJSONResponse)
 	})
 
 	ctx := context.Background()
-	got, _, err := client.TurboSysdiagnoses.GetByName(ctx, "Support files")
+	got, _, err := client.TurboSysdiagnoses.GetByName(ctx, "Default sysdiagnose")
 	if err != nil {
 		t.Errorf("TurboSysdiagnoses.GetByName returned error: %v", err)
 	}
 
 	want := &TurboSysdiagnose{
 		ID:          "a1b2c3d4-0000-1111-2222-333344445555",
-		Name:        "Support files",
+		Name:        "Default sysdiagnose",
 		Description: "a description",
 		Version:     1,
 		JobID:       "b0000000-1111-2222-3333-444455556666",
@@ -164,7 +164,7 @@ func TestTurboSysdiagnosesService_Create(t *testing.T) {
 	defer teardown()
 
 	createRequest := &TurboSysdiagnoseRequest{
-		Name:        "Support files",
+		Name:        "Default sysdiagnose",
 		Description: "a description",
 	}
 
@@ -190,7 +190,7 @@ func TestTurboSysdiagnosesService_Create(t *testing.T) {
 
 	want := &TurboSysdiagnose{
 		ID:          "a1b2c3d4-0000-1111-2222-333344445555",
-		Name:        "Support files",
+		Name:        "Default sysdiagnose",
 		Description: "a description",
 		Version:     1,
 		JobID:       "b0000000-1111-2222-3333-444455556666",
@@ -207,8 +207,8 @@ func TestTurboSysdiagnosesService_Update(t *testing.T) {
 	defer teardown()
 
 	updateRequest := &TurboSysdiagnoseRequest{
-		Name:        "Support files",
-		Description: "a description",
+		Name:        "Default sysdiagnose v2",
+		Description: "an updated description",
 	}
 
 	mux.HandleFunc("/turbo/sysdiagnoses/a1b2c3d4-0000-1111-2222-333344445555/", func(w http.ResponseWriter, r *http.Request) {
@@ -232,8 +232,8 @@ func TestTurboSysdiagnosesService_Update(t *testing.T) {
 
 	want := &TurboSysdiagnose{
 		ID:          "a1b2c3d4-0000-1111-2222-333344445555",
-		Name:        "Support files",
-		Description: "a description",
+		Name:        "Default sysdiagnose v2",
+		Description: "an updated description",
 		Version:     1,
 		JobID:       "b0000000-1111-2222-3333-444455556666",
 		Created:     Timestamp{referenceTime},
