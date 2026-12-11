@@ -123,6 +123,7 @@ type Client struct {
 	TurboFileExports    TurboFileExportsService
 	TurboMSCPChecks     TurboMSCPChecksService
 	TurboOneTimeJobs    TurboOneTimeJobsService
+	TurboOSLogs         TurboOSLogsService
 	TurboRecurringJobs  TurboRecurringJobsService
 	TurboScripts        TurboScriptsService
 	TurboSysdiagnoses   TurboSysdiagnosesService
@@ -359,6 +360,7 @@ func NewClient(httpClient *http.Client, bu string, token string, opts ...ClientO
 	c.TurboFileExports = &TurboFileExportsServiceOp{client: c}
 	c.TurboMSCPChecks = &TurboMSCPChecksServiceOp{client: c}
 	c.TurboOneTimeJobs = &TurboOneTimeJobsServiceOp{client: c}
+	c.TurboOSLogs = &TurboOSLogsServiceOp{client: c}
 	c.TurboRecurringJobs = &TurboRecurringJobsServiceOp{client: c}
 	c.TurboScripts = &TurboScriptsServiceOp{client: c}
 	c.TurboSysdiagnoses = &TurboSysdiagnosesServiceOp{client: c}
